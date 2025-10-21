@@ -1,0 +1,26 @@
+<div class="container my-4">
+  <div class="row">
+    <div class="col-md-10 offset-md-1">
+      <h1 class="mb-4">Podcore Shows</h1>
+
+      <!-- New Show Button -->
+      <% if user_signed_in? %>
+        <%= link_to "New Show", new_show_path, class: "btn btn-primary mb-3" %>
+      <% else %>
+        <%= link_to "Sign in", new_user_session_path, class: "btn btn-primary mb-3" %>
+      <% end %>
+
+      <%= turbo_stream_from "shows" %>
+
+      <%= turbo_frame_tag "shows" do %>
+        <div class="row">
+          <%= render @shows.order(created_at: :desc), current_user: current_user, signed_in: user_signed_in? %>
+        </div>
+      <% end %>
+
+      <% if @shows.empty? %>
+        <p class="text-muted">No shows available yet.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

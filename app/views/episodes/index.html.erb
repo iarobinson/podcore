@@ -4,4 +4,6 @@
   <%= render @episodes %>
 <% end %>
 
+<%= turbo_stream_from "episodes" %>
+
 <%= link_to "New Episode", new_episode_path, data: { turbo_frame: "episodes" } %>

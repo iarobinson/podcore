@@ -1,0 +1,59 @@
+<%= form_with(model: show, local: false) do |form| %>
+  <% if show.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(show.errors.count, "error") %> prohibited this show from being saved:</h4>
+      <ul>
+        <% show.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :host %>
+    <%= form.text_field :host, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :subtitle %>
+    <%= form.text_field :subtitle, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :website %>
+    <%= form.url_field :website, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :category_one, "Category One" %>
+    <%= form.text_field :category_one, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :category_two, "Category Two" %>
+    <%= form.text_field :category_two, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :category_three, "Category Three" %>
+    <%= form.text_field :category_three, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :itunes_contact_email, "iTunes Contact Email" %>
+    <%= form.email_field :itunes_contact_email, class: "form-control" %>
+  </div>
+
+  <%= form.submit class: "btn btn-primary" %>
+<% end %>

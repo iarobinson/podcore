@@ -1,0 +1,49 @@
+<div class="container my-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <!-- Show Header -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h1 class="card-title"><%= @show.title %></h1>
+          <h5 class="text-muted">Hosted by <%= @show.host %></h5>
+
+          <% if @show.subtitle.present? %>
+            <p class="mt-2"><em><%= @show.subtitle %></em></p>
+          <% end %>
+
+          <% if @show.description.present? %>
+            <p class="mt-2"><%= @show.description %></p>
+          <% end %>
+
+          <% if @show.website.present? %>
+            <p>
+              <a href="<%= @show.website %>" target="_blank" class="btn btn-outline-primary">
+                Visit Website
+              </a>
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- New Episode Button -->
+      <% if user_signed_in? && current_user == @show.user %>
+        <%= link_to "New Episode", new_show_episode_path(@show), class: "btn btn-primary mb-3" %>
+      <% end %>
+
+      <!-- Episodes List -->
+      <h3>Episodes</h3>
+
+      <!-- Turbo Stream subscription for live updates -->
+      <%= turbo_stream_from @show %>
+
+      <!-- Episode list frame -->
+      <%= turbo_frame_tag "episodes" do %>
+        <% if @show.episodes.any? %>
+          <%= render @show.episodes.order(created_at: :desc) %>
+        <% else %>
+          <p class="text-muted">No episodes yet.</p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

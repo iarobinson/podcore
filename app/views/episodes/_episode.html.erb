@@ -1,9 +1,22 @@
-<div class="episode">
-  <h2><%= episode.title %></h2>
-  <p><%= episode.description %></p>
-  <% if episode.audio_file.attached? %>
-    <audio controls>
-      <source src="<%= url_for(episode.audio_file) %>" type="audio/mpeg">
-    </audio>
-  <% end %>
-</div>
+<%= turbo_frame_tag dom_id(episode) do %>
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title"><%= episode.title %></h5>
+
+      <% if episode.audio_file.attached? %>
+        <audio controls preload="none" style="width: 100%;">
+          <source src="<%= url_for(episode.audio_file) %>" type="<%= episode.audio_file.content_type %>">
+          Your browser does not support the audio element.
+        </audio>
+      <% end %>
+
+      <% if episode.description.present? %>
+        <p class="card-text mt-2"><%= episode.description %></p>
+      <% end %>
+
+      <small class="text-muted">
+        Published <%= time_ago_in_words(episode.created_at) %> ago
+      </small>
+    </div>
+  </div>
+<% end %>

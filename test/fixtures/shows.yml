@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  host: MyString
+  website: MyString
+  category: MyString
+  description: MyText
+  subtitle: MyString
+  feed_url: MyString
+  category_one: MyString
+  category_two: MyString
+  category_three: MyString
+  itunes_contact_email: MyString
+  slug: MyString
+  user: one
+
+two:
+  title: MyString
+  host: MyString
+  website: MyString
+  category: MyString
+  description: MyText
+  subtitle: MyString
+  feed_url: MyString
+  category_one: MyString
+  category_two: MyString
+  category_three: MyString
+  itunes_contact_email: MyString
+  slug: MyString
+  user: two

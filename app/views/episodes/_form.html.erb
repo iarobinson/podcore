@@ -1,32 +1,28 @@
-<%= form_with(model: episode) do |form| %>
+<%= form_with(model: episode, local: false) do |form| %>
   <% if episode.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(episode.errors.count, "error") %> prohibited this episode from being saved:</h2>
-
+    <div class="alert alert-danger">
       <ul>
-        <% episode.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+        <% episode.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+  <div class="mb-3">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: "form-control" %>
   </div>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+  <div class="mb-3">
+    <%= form.label :description %>
+    <%= form.text_area :description, class: "form-control" %>
   </div>
 
-  <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
+  <div class="mb-3">
+    <%= form.label :audio_file %>
+    <%= form.file_field :audio_file, class: "form-control" %>
   </div>
 
-  <div>
-    <%= form.submit %>
-  </div>
+  <%= form.submit "Publish Episode", class: "btn btn-primary" %>
 <% end %>

@@ -1,40 +1,42 @@
 class EpisodesController < ApplicationController
-  before_actiono :authenticate_user!, except: %i[ index show ]
+  before_action :authenticate_user!, except: %i[ index show ]
+  before_action :set_show
   before_action :set_episode, only: %i[ show edit update destroy ]
 
-  # GET /episodes
   def index
-    @episodes = Episode.all
+    @episodes = @show.episodes.order(created_at: :desc)
   end
 
-  # GET /episodes/1
   def show
   end
 
-  # GET /episodes/new
   def new
-    @episode = Episode.new
+    @episode = @show.episodes.build
   end
 
-  # GET /episodes/1/edit
   def edit
   end
 
   # POST /episodes
   def create
-    @episode = Episode.new(episode_params)
+    @episode = @show.episodes.build(episode_params)
 
-    if @episode.save
-      redirect_to @episode, notice: "Episode was successfully created."
-    else
-      render :new, status: :unprocessable_content
+    respond_to do |format|
+      if @episode.save
+        format.turbo_stream
+        format.html { redirect_to [@show, @episode], notice: "Episode was successfully created." }
+        format.json { render :show, status: :created, location: [@show, @episode] }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @episode.errors, status: :unprocessable_entity }
+      end
     end
   end
 
   # PATCH/PUT /episodes/1
   def update
     if @episode.update(episode_params)
-      redirect_to @episode, notice: "Episode was successfully updated.", status: :see_other
+      redirect_to  [@show, @episode], notice: "Episode updated.", status: :see_other
     else
       render :edit, status: :unprocessable_content
     end
@@ -43,17 +45,22 @@ class EpisodesController < ApplicationController
   # DELETE /episodes/1
   def destroy
     @episode.destroy!
-    redirect_to episodes_path, notice: "Episode was successfully destroyed.", status: :see_other
+    respond_to do |format|
+      format.html { redirect_to show_episodes_path(@show), notice: "Episode deleted.", status: :see_other }
+      format.turbo_stream
+    end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_episode
-      @episode = Episode.find(params.expect(:id))
+    def set_show
+      @show = Show.find_by!(slug: params[:show_slug])
     end
 
-    # Only allow a list of trusted parameters through.
+    def set_episode
+      @episode = @show.episodes.find(params[:id])
+    end
+
     def episode_params
-      params.expect(episode: [ :title, :description, :user_id ])
+      params.require(:episode).permit(:title, :description, :audio_file)
     end
 end
