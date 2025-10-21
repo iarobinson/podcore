@@ -1,0 +1,7 @@
+<h1>Episodes</h1>
+
+<%= turbo_frame_tag "episodes" do %>
+  <%= render @episodes %>
+<% end %>
+
+<%= link_to "New Episode", new_episode_path, data: { turbo_frame: "episodes" } %>

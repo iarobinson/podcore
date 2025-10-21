@@ -1,0 +1,9 @@
+<div class="episode">
+  <h2><%= episode.title %></h2>
+  <p><%= episode.description %></p>
+  <% if episode.audio_file.attached? %>
+    <audio controls>
+      <source src="<%= url_for(episode.audio_file) %>" type="audio/mpeg">
+    </audio>
+  <% end %>
+</div>
